@@ -3,6 +3,7 @@ import { bySlug, details, poem, process, reference, rooms, site, street, studio,
 import { Reveal } from "./Reveal";
 import { Zoom } from "./Lightbox";
 import { WorksIndex } from "./WorksIndex";
+import { BtnInner, ButtonLink, btnClass } from "./Button";
 
 function Label({ num, title, kicker, stack }: { num: string; title: React.ReactNode; kicker?: string; stack?: boolean }) {
   return (
@@ -105,8 +106,8 @@ export function SelectedWorks() {
                     </div>
                   )}
                   {gallery.length > 1 && (
-                    <Zoom items={gallery} className="view-link" label={`See all ${gallery.length} views of ${r.name}`}>
-                      See all {gallery.length} views →
+                    <Zoom items={gallery} className={`${btnClass("ghost", "sm")} room-btn`} label={`See all ${gallery.length} views of ${r.name}`}>
+                      <BtnInner icon="⤢">See all {gallery.length} views</BtnInner>
                     </Zoom>
                   )}
                 </Reveal>
@@ -300,7 +301,7 @@ export function Lens() {
             The people in the paintings start somewhere real. Markets, loading bays, a glance back over the shoulder — the same steady, slightly
             wary gaze turns up later in pencil and in paint.
           </p>
-          <a href={site.instagram} target="_blank" rel="noreferrer" className="view-link">More on Instagram ↗</a>
+          <ButtonLink href={site.instagram} target="_blank" rel="noreferrer" variant="ghost" icon="↗" className="mt">More on Instagram</ButtonLink>
         </Reveal>
         <Reveal delay={150}>
           <Zoom items={[{ ...street, title: "Faces from the street", sub: "Photograph" }]}>
@@ -320,9 +321,13 @@ export function Contact() {
         <a className="big" href={site.instagram} target="_blank" rel="noreferrer">
           <span className="word">Let’s talk</span> <span className="arrow" aria-hidden>↗</span>
         </a>
-        <p style={{ maxWidth: "44ch", fontSize: "1.1rem", margin: 0 }}>
+        <p style={{ maxWidth: "44ch", fontSize: "1.1rem", margin: "0 0 2rem" }}>
           Acquisitions, commissions, exhibitions and collaborations. Available works and pricing on request.
         </p>
+        <div className="hero-ctas">
+          <ButtonLink href={site.instagram} target="_blank" rel="noreferrer" icon="↗">Message on Instagram</ButtonLink>
+          <ButtonLink href="#index" variant="ghost">Browse all works</ButtonLink>
+        </div>
         <dl className="contact-rows">
           <div>
             <dt>Studio</dt>

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { site } from "@/content/works";
+import { ButtonLink } from "./Button";
 
 const links = [
   { href: "#works", label: "Works" },
@@ -42,7 +43,7 @@ export function Header() {
             {links.slice(0, 4).map((l) => (
               <a key={l.href} href={l.href} className="link">{l.label}</a>
             ))}
-            <a href="#contact" className="btn">Enquire</a>
+            <ButtonLink href="#contact" variant="solid" size="sm" icon="↗">Enquire</ButtonLink>
             <button className="menu-btn" onClick={() => setOpen(true)} aria-expanded={open} aria-controls="mobile-menu">
               Menu
             </button>
